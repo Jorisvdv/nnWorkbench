@@ -146,7 +146,7 @@ If annotation time is limited, it can be useful to work with smaller annotation 
 **Can I use other annotation methods or software?**
 Yes. Other annotation methods and software can also be used, and for some types of data or structures they may even be more suitable. However, use them carefully and make sure they do not introduce systematic biases, for example by favoring certain object sizes, shapes, or easier cases. The annotations should remain representative, consistent, and follow the same class definitions and labeling rules throughout the dataset. Use the same annotation method for all annotations of one class: different methods produce different boundaries (e.g. a nnInteractive mask vs. hand-drawn scribbles), and mixing them within a class makes its labels inconsistent. Save such labels directly in `labelsTr`, with the same filename as the image but without the `_0000` channel suffix, and with the original label IDs from `dataset.json` (for sparse labels, Ignore for every unlabeled voxel).
 
-**Reference:** Isensee, F.\*, Rokuss, M.\*, Krämer, L.\*, Dinkelacker, S., Ravindran, A., Stritzke, F., Hamm, B., Wald, T., Langenberg, M., Ulrich, C., Deissler, J., Floca, R., & Maier-Hein, K. (2025). nnInteractive: Redefining 3D Promptable Segmentation. (\*: equal contribution)
+**Reference:** Isensee, F.\*, Rokuss, M.\*, Krämer, L.\*, Hamm, B., Dreher, K. K., Dinkelacker, S., Langenberg, M., Ulrich Harsy, C., Deissler, J., Kirchhoff, Y., Gotkowski, K., Koslov, D., Cho, J., Vollmuth, P., Floca, R., & Maier-Hein, K. H. (2026). nnInteractive: universal 3D segmentation from intuitive 2D prompts. (\*: equal contribution)
 
 ---
 
