@@ -6,7 +6,8 @@ import shutil
 from collections.abc import Callable
 from pathlib import Path
 
-from .dataset_contents import checkpoint_files, model_folds
+from .dataset_contents import model_folds
+from .workflow_status import checkpoint_files
 
 DEFAULT_TRAINER_NAME = "nnUNetTrainer"
 

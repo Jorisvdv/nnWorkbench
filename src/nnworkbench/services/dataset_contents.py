@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import os
 import re
 import shutil
 from pathlib import Path
@@ -51,12 +50,6 @@ def model_trainer_plan_configuration(model_path: Path) -> tuple[str, str, str] |
     """Extract trainer, plans identifier, and configuration from a model folder name."""
     parts = model_path.name.split("__")
     return (parts[-3], parts[-2], parts[-1]) if len(parts) >= 3 else None
-
-
-def checkpoint_files(fold_path: Path, name: str) -> list[Path]:
-    """The files of a checkpoint, e.g. ``checkpoint_final``: .safetensors since nnU-Net 2.9, .pth before."""
-    paths = [fold_path / f"{name}{suffix}" for suffix in (".safetensors", ".pth")]
-    return [path for path in paths if os.path.isfile(path)]  # False, not an error, without read permission
 
 
 def model_folds(model_path: Path) -> list[Path]:

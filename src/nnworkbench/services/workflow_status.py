@@ -14,7 +14,6 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from .dataset_contents import (
-    checkpoint_files,
     json_object,
     model_folds,
     model_trainer_plan_configuration,
@@ -71,6 +70,12 @@ def _is_file(path: Path) -> bool:
         return path.is_file()
     except OSError:  # e.g. a fold folder without read permission (is_file raises PermissionError)
         return False
+
+
+def checkpoint_files(fold_path: Path, name: str) -> list[Path]:
+    """The files of a checkpoint, e.g. ``checkpoint_final``: .safetensors since nnU-Net 2.9, .pth before."""
+    paths = [fold_path / f"{name}{suffix}" for suffix in (".safetensors", ".pth")]
+    return [path for path in paths if _is_file(path)]
 
 
 def _modified(path: Path) -> float | None:
